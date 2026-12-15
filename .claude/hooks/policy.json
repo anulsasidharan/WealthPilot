@@ -1,0 +1,17 @@
+{
+  "mode": "enforce",
+  "agents": {
+    "default_max_tier": "sonnet",
+    "max_tier": {
+      "advisor": "opus",
+      "code-reviewer": "opus",
+      "Plan": "opus"
+    },
+    "deny_hint": "Spawn it without a model override; its definition already sets the right model. For a decision that needs a stronger model, ask the advisor agent."
+  },
+  "log": {
+    "enabled": true,
+    "path": ".claude/logs/policy-events.jsonl",
+    "max_bytes": 5000000
+  }
+}
