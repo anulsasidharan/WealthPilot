@@ -3,7 +3,12 @@ name = "wealthpilot-api"
 version = "0.1.0"
 description = "FastAPI modular monolith"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastapi>=0.115",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.4",
+    "uvicorn>=0.30",
+]
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]
