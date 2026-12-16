@@ -1,17 +1,53 @@
 [project]
 name = "wealthpilot"
 version = "0.1.0"
-description = "Add your description here"
+description = "Canadian personal-finance platform: tax calculation, scenario comparison, registered-account planning."
 readme = "README.md"
-authors = [
-    { name = "Anu L Sasidharan", email = "anulsasidharan@gmail.com" }
-]
 requires-python = ">=3.12"
+authors = [{ name = "Anu L Sasidharan", email = "anulsasidharan@gmail.com" }]
 dependencies = []
 
-[project.scripts]
-wealthpilot = "wealthpilot:main"
+[tool.uv]
+package = false
 
-[build-system]
-requires = ["uv_build>=0.12.5,<0.13.0"]
-build-backend = "uv_build"
+[tool.uv.workspace]
+members = ["apps/api", "packages/*"]
+
+[tool.uv.sources]
+wealthpilot-api = { workspace = true }
+wealthpilot-tax-engine = { workspace = true }
+wealthpilot-finance-engine = { workspace = true }
+wealthpilot-scenario-engine = { workspace = true }
+wealthpilot-rules-registry = { workspace = true }
+wealthpilot-ai-orchestration = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "wealthpilot-api",
+    "wealthpilot-tax-engine",
+    "wealthpilot-finance-engine",
+    "wealthpilot-scenario-engine",
+    "wealthpilot-rules-registry",
+    "wealthpilot-ai-orchestration",
+    "pytest>=8",
+    "pytest-cov>=5",
+    "hypothesis>=6",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["ai_eval: AI evaluation suite (needs LLM config)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".claude"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"

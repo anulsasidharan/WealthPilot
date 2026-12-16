@@ -29,7 +29,7 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P1-1 · Monorepo scaffold: uv and pnpm workspaces, `.gitignore`, `.env.example`, README (NFR-17, NFR-18) | `feature/monorepo-scaffold` | Pending ❌ |
+| P1-1 · Monorepo scaffold: uv and pnpm workspaces, `.gitignore`, `.env.example`, README (NFR-17, NFR-18) | `feature/monorepo-scaffold` | Completed ✅ |
 | P1-2 · FastAPI skeleton: settings, JSON structured logging, error envelope, request-id, health route (NFR-9) | `feature/api-skeleton` | Pending ❌ |
 | P1-3 · Docker Compose for local PostgreSQL, Redis, and Qdrant (NFR-18) | `feature/docker-compose-local` | Pending ❌ |
 | P1-4 · CI pipeline: ruff, mypy, pytest, web lint and test, dependency and secret scanning (NFR-17) | `feature/ci-pipeline` | Pending ❌ |
@@ -409,7 +409,7 @@ Phases 4, 5, 10, 11, 12, and 14 can all proceed in parallel once their listed Ph
 
 | Phase | Name | Tasks | Completed |
 |-------|------|-------|-----------|
-| 1 | Repo and runtime skeleton | 5 | 0 |
+| 1 | Repo and runtime skeleton | 5 | 1 |
 | 2 | Money and rules foundation | 5 | 0 |
 | 3 | Persistence, identity, and API contract | 6 | 0 |
 | 4 | Personal tax engine | 7 | 0 |
@@ -426,4 +426,4 @@ Phases 4, 5, 10, 11, 12, and 14 can all proceed in parallel once their listed Ph
 | 15 | AI orchestration | 7 | 0 |
 | 16 | Hardening and release | 7 | 0 |
 | 17 | Post-MVP backlog | 7 | 0 |
-| **Total** | | **97** | **0** |
+| **Total** | | **97** | **1** |

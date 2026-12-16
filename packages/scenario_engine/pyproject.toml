@@ -1,0 +1,13 @@
+[project]
+name = "wealthpilot-scenario-engine"
+version = "0.1.0"
+description = "T4 / sole-prop / incorporated / salary-dividend comparison"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "scenario_engine"
