@@ -4,7 +4,8 @@ Source: §12 (endpoint outline, "example REST endpoints"). Base path `/api/v1`. 
 Requirements: [PRD.md](PRD.md) NFR-9. Data: [DATA_MODEL.md](DATA_MODEL.md).
 
 ## Conventions
-- **Auth:** `Authorization: Bearer <JWT>` from the identity provider; MFA enforced at the IdP. All endpoints require auth. Ownership checked on every object (NFR-7).
+- **Auth:** `Authorization: Bearer <JWT>` from the identity provider; MFA enforced at the IdP. All endpoints require auth except `GET /health` (below). Ownership checked on every object (NFR-7).
+- **Request id:** every response carries `X-Request-ID`; a well-formed inbound value (8-64 chars of `A-Za-z0-9._-`) is echoed, otherwise one is generated. The same id appears in the error `request_id` and in logs.
 - **Money:** decimal strings, e.g. `"1234.50"`; never JSON numbers. > ASSUMPTION.
 - **Idempotency:** `Idempotency-Key` header required on POST that creates financial records.
 - **Rate limits:** per user, `429` with `Retry-After`. > ASSUMPTION: 60 req/min default, 10/min for `/assistant/chat`.
@@ -28,6 +29,7 @@ Requirements: [PRD.md](PRD.md) NFR-9. Data: [DATA_MODEL.md](DATA_MODEL.md).
 ## Endpoints
 | Method | Path | Request -> Response | Req |
 |---|---|---|---|
+| GET | `/health` | -> `{status, service, version}`; unauthenticated liveness, served at the root (not under `/api/v1`) > ASSUMPTION | NFR-9 |
 | POST/GET | `/profile` | profile fields -> profile | FR-1 |
 | POST | `/income` | income record -> record | FR-3 |
 | GET | `/income?tax_year=` | -> list | FR-3 |
@@ -55,7 +57,7 @@ Requirements: [PRD.md](PRD.md) NFR-9. Data: [DATA_MODEL.md](DATA_MODEL.md).
 ## Error codes (> ASSUMPTION: names proposed here, not in the statement)
 | HTTP | Code | Meaning |
 |---|---|---|
-| 400 | VALIDATION_ERROR | Schema or business validation failed |
+| 400 | VALIDATION_ERROR | Schema or business validation failed. `details.errors` lists `loc`/`msg`/`type` only; submitted values are never echoed |
 | 401 | UNAUTHENTICATED | Missing/invalid token |
 | 403 | FORBIDDEN | Object not owned by caller |
 | 404 | NOT_FOUND | Object absent (also used instead of 403 to avoid leaking existence) |
