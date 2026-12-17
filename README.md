@@ -43,7 +43,7 @@ uv run ruff check .; uv run ruff format .
 uv run mypy packages apps/api
 ```
 
-Docker Compose, the API entrypoint and the web app arrive in P1-2, P1-3 and P12-1.
+Start local services with `docker compose up -d postgres redis qdrant` (Docker Desktop must be running). The web app arrives in P12-1.
 
 ## Contributing
 
