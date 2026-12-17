@@ -48,4 +48,4 @@ A01 broken access control (ownership tests) · A02 crypto failures (TLS, at-rest
 | LLM10 Unbounded consumption | Per-user rate limits and token budgets |
 
 ## Open questions
-Data-residency requirement (Canada-only hosting/LLM?), IdP choice, incident-response owner, pen-test cadence.
+Data-residency requirement for the LLM provider (hosting is ca-central-1; OpenAI residency to verify, ADR-0009), Keycloak operations ownership (ADR-0007), incident-response owner, pen-test cadence.
