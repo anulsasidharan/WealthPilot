@@ -32,7 +32,7 @@ tests/               unit/ integration/ regression/ scenario/
 ```powershell
 uv sync                                   # Python deps
 pnpm install                              # Node deps
-docker compose up -d postgres redis qdrant   # local services (compose file TBD)
+docker compose up -d postgres redis qdrant   # local services (needs POSTGRES_PASSWORD in .env)
 uv run alembic upgrade head               # migrations
 uv run uvicorn app.main:app --reload --app-dir apps/api   # API (health: http://localhost:8000/health)
 pnpm --filter web dev                     # web
