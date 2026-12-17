@@ -49,7 +49,7 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P2-1 · Money module (`Decimal`, rounding rules) and lint rule banning `float` in engine packages (NFR-2) | `feature/engine-money-decimal` | Pending ❌ |
+| P2-1 · Money module (`Decimal`, rounding rules) and lint rule banning `float` in engine packages (NFR-2) | `feature/engine-money-decimal` | Completed ✅ |
 | P2-2 · Rule schemas and versioned rules registry loader (FR-2, NFR-4) | `feature/rules-registry-core` | Pending ❌ |
 | P2-3 · Official source registry data from the §23 URLs (FR-2, FR-24) | `feature/source-registry-data` | Pending ❌ |
 | P2-4 · Calculation result, assumption, warning, and source-reference schemas (FR-7) | `feature/engine-result-schemas` | Pending ❌ |
@@ -410,7 +410,7 @@ Phases 4, 5, 10, 11, 12, and 14 can all proceed in parallel once their listed Ph
 | Phase | Name | Tasks | Completed |
 |-------|------|-------|-----------|
 | 1 | Repo and runtime skeleton | 5 | 5 |
-| 2 | Money and rules foundation | 5 | 0 |
+| 2 | Money and rules foundation | 5 | 1 |
 | 3 | Persistence, identity, and API contract | 6 | 0 |
 | 4 | Personal tax engine | 7 | 0 |
 | 5 | Payroll engine | 4 | 0 |
@@ -426,4 +426,4 @@ Phases 4, 5, 10, 11, 12, and 14 can all proceed in parallel once their listed Ph
 | 15 | AI orchestration | 7 | 0 |
 | 16 | Hardening and release | 7 | 0 |
 | 17 | Post-MVP backlog | 7 | 0 |
-| **Total** | | **97** | **5** |
+| **Total** | | **97** | **6** |
