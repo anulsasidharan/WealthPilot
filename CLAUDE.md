@@ -10,7 +10,7 @@ Canadian personal-finance platform: tax calculation, T4 vs sole-proprietor vs in
 - API: Python 3.12+, FastAPI, Pydantic v2, SQLAlchemy 2, Alembic, PostgreSQL, Redis. Package manager: uv.
 - AI: LangGraph, Qdrant, Docling, provider-abstracted LLM. Infra: Docker, GitHub Actions, Terraform later.
 - Tests/lint: pytest + Hypothesis, ruff, mypy --strict; Vitest, Playwright, ESLint, Prettier.
-- Undecided (ADR open): identity provider, cloud, LLM vendor. See @docs/DECISIONS.md.
+- Decided (ADR-0007/8/9): Keycloak (self-hosted) for identity, AWS ca-central-1 for cloud, OpenAI behind a provider abstraction for LLM. See @docs/DECISIONS.md.
 
 ## Repo structure (planned, §19)
 ```

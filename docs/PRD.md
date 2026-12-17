@@ -95,4 +95,4 @@ From acceptance criteria (§16), each pass/fail:
 1. Which tax years beyond 2026 are in scope, and who is the CPA reviewer?
 2. Report format (PDF/CSV), language (EN only?), accessibility target.
 3. Are business success metrics (users, conversion) wanted?
-4. Identity provider, cloud, LLM vendor and data-residency requirement: see [DECISIONS.md](DECISIONS.md).
+4. Identity provider, cloud and LLM vendor are decided (ADR-0007/8/9, see [DECISIONS.md](DECISIONS.md)). Still open: whether OpenAI can meet a Canadian data-residency requirement.

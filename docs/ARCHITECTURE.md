@@ -19,7 +19,7 @@ Modular monolith (NFR-18). Tax math is a pure, versioned library with no I/O. AI
 | Redis | Cache, rate limits, background jobs | infra |
 | Object storage | Private encrypted documents | infra |
 | Qdrant | Vector store for official-source chunks | infra |
-| Identity provider | Authentication + MFA | external (open ADR) |
+| Identity provider | Authentication + MFA | Keycloak, self-hosted (ADR-0007) |
 
 ## System diagram
 
@@ -96,7 +96,7 @@ flowchart TD
 MVP: manual entry, CSV import/export, secure upload, downloadable reports (§15). Later: Plaid/Flinks/Yodlee (evaluate first; token-based only, never bank passwords). Official-source fetching is read-only.
 
 ## Deployment
-Docker initially; managed cloud services; Terraform once the environment is chosen (§9). > ASSUMPTION: docker compose for local dev (postgres, redis, qdrant). Cloud provider is an open question (DECISIONS ADR-0008).
+Docker initially; managed cloud services; Terraform once the environment is chosen (§9). > ASSUMPTION: docker compose for local dev (postgres, redis, qdrant). Cloud is AWS `ca-central-1` (ADR-0008).
 
 ## Cross-cutting
 - Tenancy: every row carries `user_id`; repository layer enforces ownership checks (NFR-7).
